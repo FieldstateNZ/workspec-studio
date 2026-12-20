@@ -2,3 +2,14 @@ packages:
   - 'packages/*'
   - 'apps/*'
   - 'examples/*'
+
+overrides:
+  # Vite dev server remote code execution (CVE-2026-140097, GHSA-p4f5-76q4-ffq7).
+  # Force every transitive vite onto a patched release on its own major.
+  "vite@>=4.0.0 <6.4.6": "^6.4.6"
+  "vite@>=7.0.0 <7.3.8": "^7.3.8"
+  "vite@>=8.0.0 <8.1.7": "~8.1.7"
+  "vite@>=8.2.0 <8.2.6": "~8.2.6"
+  "vite@>=8.3.0 <8.3.7": "~8.3.7"
+  # vitest asks for "^6 || ^7 || ^8", which the range keys above do not match.
+  "vitest>vite": "~8.1.7"
